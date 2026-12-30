@@ -136,9 +136,11 @@
     if (el) el.textContent = val;
   };
   var uniq = function (key) {
-    var seen = {};
-    cards.forEach(function (c) { if (c[key]) seen[c[key]] = true; });
-    return Object.keys(seen).length;
+  var seen = {};
+  cards.forEach(function (c) {
+    if (c[key] && c.format !== "Published paper") seen[c[key]] = true;
+  });
+  return Object.keys(seen).length;
   };
 
   setText("stat-documents", TOTAL);
